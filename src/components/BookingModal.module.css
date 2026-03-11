@@ -1,0 +1,138 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30,20,15,0.65);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: var(--warm-white);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.25s ease;
+}
+
+.header {
+  padding: 2.5rem 2.5rem 0;
+}
+
+.title {
+  margin-top: 0.25rem;
+}
+
+.intro {
+  color: var(--mid-grey);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.intro a {
+  color: var(--terracotta);
+  text-decoration: underline;
+}
+
+.body {
+  padding: 2rem 2.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.externalBtn {
+  width: 100%;
+  justify-content: center;
+}
+
+.dividerText {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  color: var(--mid-grey);
+  font-size: 0.85rem;
+}
+
+.dividerText::before,
+.dividerText::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--light-grey);
+}
+
+.phone {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  letter-spacing: 0.02em;
+  transition: color var(--transition);
+}
+
+.phone:hover {
+  color: var(--terracotta);
+}
+
+.hours {
+  width: 100%;
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hours p {
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  max-width: none;
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--mid-grey);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), color var(--transition);
+}
+
+.close:hover {
+  background: var(--terracotta);
+  color: white;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .header { padding: 2rem 1.5rem 0; }
+  .body   { padding: 1.5rem 1.5rem 2rem; }
+}
