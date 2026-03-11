@@ -4,4 +4,12 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    port: 4002,
+    host: true,
+  },
+  preview: {
+    port: 8096,
+    host: true,
+  },
 })
